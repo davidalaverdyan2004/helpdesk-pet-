@@ -44,6 +44,6 @@ migrate-action:
 		fi; \
 	docker compose run --rm helpdeskapp-postgres-migrations \
 		-path /migrations \
-		-database postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@helpdeskapp-postgress:5432/${POSTGRES_DB}?sslmode=disable \
+		-database postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@helpdeskapp-postgres:5432/${POSTGRES_DB}?sslmode=disable \
 		"$(action)"
 
