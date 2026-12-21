@@ -3,6 +3,14 @@ export
 
 export PROJECT_ROOT=${shell pwd}
 
+run:
+	@case "$$DATABASE_URL" in \
+		postgres://*@127.0.0.1:5433/*) echo "DATABASE_URL points to Docker" ;; \
+		"") echo "DATABASE_URL is empty"; exit 1 ;; \
+		*) echo "DATABASE_URL has an unexpected format"; exit 1 ;; \
+	esac
+	go run .
+	
 env-up:
 	@docker compose up -d helpdeskapp-postgres
 
