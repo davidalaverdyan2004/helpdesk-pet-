@@ -1,6 +1,7 @@
 package httpserver
 
 import (
+	"helpdesk/internal/users"
 	"net/http"
 
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -11,7 +12,7 @@ func StartHTTPServer(pool *pgxpool.Pool) error {
 		w.Write([]byte("Hello from Docker"))
 	})
 
-	h := &Handler{pool: pool}
+	h := &Handler{repo: users.NewRepository(pool)}
 
 	http.HandleFunc("POST /api/v1/users", h.CreateUser)
 	err := http.ListenAndServe(":8080", nil)

@@ -1,7 +1,7 @@
 package httpserver
 
-import "github.com/jackc/pgx/v5/pgxpool"
+import "helpdesk/internal/users"
 
 type Handler struct {
-	pool *pgxpool.Pool
+	repo *users.Repository
 }
