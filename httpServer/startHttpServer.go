@@ -15,6 +15,8 @@ func StartHTTPServer(pool *pgxpool.Pool) error {
 	h := &Handler{repo: users.NewRepository(pool)}
 
 	http.HandleFunc("POST /api/v1/users", h.CreateUser)
+	http.HandleFunc("GET /api/v1/users", h.GetUsers)
+
 	err := http.ListenAndServe(":8080", nil)
 	if err == http.ErrServerClosed {
 		return nil
