@@ -29,3 +29,7 @@ func (r *Repository) CreateUser(
 
 	return id, createdAt, nil
 }
+
+func NewRepository(pool *pgxpool.Pool) *Repository {
+	return &Repository{pool: pool}
+}
